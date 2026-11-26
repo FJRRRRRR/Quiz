@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluasi Adaptif Teorema Pythagoras – MTs Kelas VIII</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f3f6fb; color:#111; font:20px/1.6 Arial, Helvetica, sans-serif; }
+  .wrap { max-width:780px; margin:0 auto; padding:12px; }
+  .kepala { background:#0b2a5b; color:#fff; border-radius:14px; padding:16px 18px; margin:10px 0 16px; }
+  .kepala h1 { font-size:1.4em; line-height:1.25; margin:0 0 4px; }
+  .kepala p { margin:0; font-size:.9em; }
+  .kartu { background:#fff; border:3px solid #0b2a5b; border-radius:14px; padding:18px; margin:12px 0; }
+  h2 { font-size:1.3em; color:#0b2a5b; margin:0 0 10px; }
+  ul { padding-left:1.2em; margin:8px 0; }
+  li { margin:6px 0; }
+  .sr { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .kecil { font-size:.85em; }
+  .petunjuk { font-size:.85em; margin:10px 0 0; }
+
+  button { font:inherit; cursor:pointer; }
+  button:focus-visible, summary:focus-visible { outline:4px solid #ff6d00; outline-offset:2px; }
+  .utama { background:#0b2a5b; color:#fff; border:3px solid #0b2a5b; border-radius:12px; min-height:52px;
+           padding:10px 22px; font-weight:bold; margin-top:14px; }
+  .utama:disabled { background:#d9dde3; color:#333; border-color:#8a93a0; cursor:not-allowed; }
+
+  /* Bilah atas tes */
+  .atas { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:10px;
+          background:#0b2a5b; color:#fff; border-radius:12px; padding:10px 16px; font-weight:bold; margin-top:6px; }
+  .atas.mendesak { background:#b71c1c; }
+  #waktu { font-size:1.2em; font-variant-numeric:tabular-nums; }
+  .bar { height:14px; background:#d9dde3; border-radius:7px; overflow:hidden; margin:10px 0; }
+  .bar i { display:block; height:100%; width:0; background:#0b2a5b; transition:width .25s; }
+
+  .soal { font-size:1.1em; font-weight:bold; margin:4px 0 12px; }
+  .gambar svg { display:block; width:100%; max-width:360px; height:auto; margin:8px auto 14px;
+                background:#fafcff; border:2px solid #111; border-radius:10px; }
+  .opsi { display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; background:#fff; color:#111;
+          border:3px solid #0b2a5b; border-radius:12px; padding:10px 12px; min-height:52px; margin:8px 0; }
+  .opsi .huruf { flex:0 0 34px; height:34px; border-radius:50%; background:#0b2a5b; color:#fff; font-weight:bold;
+                 display:flex; align-items:center; justify-content:center; }
+  .opsi .isi { flex:1; padding-top:3px; }
+  .opsi[aria-checked="true"] { background:#fff3b0; border-color:#000; }
+  .opsi[aria-checked="true"] .huruf { background:#000; color:#ffd600; }
+
+  /* Hasil */
+  .nilai { text-align:center; margin:6px 0; }
+  .nilai span { display:block; font-size:3.4em; font-weight:bold; color:#0b2a5b; line-height:1.1; }
+  .tingkatakhir { text-align:center; margin:10px 0; }
+  .lencana { display:inline-block; padding:4px 20px; border-radius:999px; font-weight:bold; font-size:1.2em; color:#fff; }
+  .lencana.dasar { background:#e65100; }
+  .lencana.menengah { background:#0b2a5b; }
+  .lencana.mahir { background:#1b5e20; }
+  .lencana.netral { background:#555; }
+  .uraian { text-align:center; margin:8px 0; }
+  .ringkas { text-align:center; font-size:.9em; }
+  .catatan { background:#fff3b0; border-left:8px solid #000; border-radius:8px; padding:8px 12px; margin:12px 0; font-size:.9em; }
+
+  .tabel { width:100%; border-collapse:collapse; font-size:.85em; margin-top:8px; }
+  .tabel th { background:#0b2a5b; color:#fff; padding:8px; text-align:left; }
+  .tabel td { padding:8px; border-bottom:2px solid #ccd3df; vertical-align:top; }
+  .tabel tr.benar td { background:#e8f5e9; }
+  .tabel tr.salah td { background:#ffebee; }
+  .tabel tr.kosong td { background:#eceff1; }
+  .tabel .tag { font-weight:bold; }
+
+  details { border:3px solid #111; border-radius:10px; padding:10px 14px; margin:12px 0; background:#fff; }
+  summary { font-weight:bold; cursor:pointer; min-height:44px; display:flex; align-items:center; }
+  .bahas { border-top:2px solid #ccd3df; padding:8px 0; }
+  .bahas p { margin:6px 0; }
+  .galat { background:#ffebee; border-left:8px solid #b71c1c; border-radius:8px; padding:8px 12px; font-weight:bold; }
+  footer { text-align:center; font-size:.85em; margin:18px 0 36px; }
+
+  @media (max-width:600px) {
+    body { font-size:18px; }
+    .kartu { padding:14px; }
+    .utama { width:100%; }
+    .tabel, .tabel tbody, .tabel tr, .tabel td { display:block; width:100%; }
+    .tabel thead { display:none; }
+    .tabel tr { border:3px solid #0b2a5b; border-radius:10px; margin:10px 0; overflow:hidden; }
+    .tabel td { display:flex; justify-content:space-between; gap:12px; border-bottom:1px solid #ccd3df; }
+    .tabel td::before { content:attr(data-l); font-weight:bold; flex:0 0 38%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="kepala">
+    <h1 id="judul"></h1>
+    <p id="sub"></p>
+  </header>
+
+  <!-- Layar awal -->
+  <section id="layarMulai" class="kartu">
+    <h2>Aturan Evaluasi</h2>
+    <ul id="aturan"></ul>
+    <div id="galat" class="galat" hidden></div>
+    <button id="mulai" class="utama">Mulai Evaluasi ▶</button>
+  </section>
+
+  <!-- Layar tes -->
+  <section id="layarTes" hidden>
+    <div class="atas" id="atas">
+      <span id="nomor"></span>
+      <span id="waktu" role="timer" aria-live="off"></span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <article class="kartu">
+      <div id="teks" class="soal"></div>
+      <div id="gambar" class="gambar" hidden></div>
+      <div id="opsi" role="radiogroup" aria-label="Pilihan jawaban"></div>
+      <button id="kirim" class="utama" disabled>Jawab dan Lanjut ▶</button>
+      <p class="petunjuk">Pilih satu jawaban. Jawaban tidak bisa diubah dan kamu tidak bisa kembali ke soal sebelumnya.</p>
+    </article>
+  </section>
+
+  <!-- Layar hasil -->
+  <section id="layarHasil" hidden>
+    <article class="kartu">
+      <h2 style="text-align:center">Hasil Evaluasi</h2>
+      <div class="nilai"><span id="nilai">0</span>nilai berbobot (0–100)</div>
+      <div class="tingkatakhir"><span id="lencana" class="lencana"></span></div>
+      <p class="uraian" id="uraian"></p>
+      <p class="ringkas" id="ringkas"></p>
+      <div id="catatan" class="catatan" hidden></div>
+      <button id="ulangi" class="utama">↻ Ulangi Evaluasi</button>
+    </article>
+    <article class="kartu">
+      <h2>Tabel Ringkas Tiap Soal</h2>
+      <table class="tabel">
+        <thead><tr><th>No</th><th>Tingkat</th><th>Jenis</th><th>Jawabanmu</th><th>Kunci</th><th>Hasil</th><th>Poin</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </article>
+    <article class="kartu" id="kartuBahas">
+      <details>
+        <summary>Lihat pembahasan semua soal</summary>
+        <div id="bahasan"></div>
+      </details>
+    </article>
+  </section>
+
+  <div id="sr" class="sr" aria-live="polite"></div>
+  <footer>Halaman ini tidak menyimpan data apa pun.</footer>
+</div>
+
+<script>
+/* =====================================================================
+   BAGIAN UNTUK GURU – edit pengaturan dan bank soal di sini saja
+   ---------------------------------------------------------------------
+   Setiap soal (pilihan ganda) berisi:
+     tingkat    : "mudah" | "sedang" | "sulit"
+     abstraksi  : "konkret" | "abstrak"   (hanya label, juga dipakai agar jenis soal bergantian)
+     soal       : teks soal (boleh tag HTML sederhana, misalnya <b>)
+     opsi       : [pilihan A, B, C, D, ...]
+     kunci      : nomor opsi yang benar (mulai dari 0)
+     pembahasan : penjelasan singkat (boleh HTML)
+     gambar, alt: (opsional) kode <svg> dan deskripsinya
+     tetap      : (opsional) true = urutan pilihan tidak diacak, untuk opsi seperti "Semua benar"
+   Saran: sediakan minimal sebanyak jumlahSoal soal pada tiap tingkat.
+   Bila satu tingkat habis, sistem memakai soal dari tingkat terdekat.
+   ===================================================================== */
+const PENGATURAN = {
+  judul: "Evaluasi Adaptif Teorema Pythagoras",
+  subjudul: "MTs Kelas VIII · Matematika",
+  jumlahSoal: 10,
+  menit: 15,
+  tingkatAwal: "sedang",
+  bobot: { mudah: 1, sedang: 2, sulit: 3 },   // bobot poin tiap tingkat soal
+  bobotTidakTerjawab: 2,                       // bobot soal yang tidak sempat dijawab (dihitung salah)
+  acakPilihan: true,
+  batasDasar: 1.6,                             // perkiraan kemampuan < batas ini → Dasar
+  batasMahir: 2.6,                             // perkiraan kemampuan ≥ batas ini → Mahir
+  tampilkanPembahasan: true
+};
+
+const BANK = [
+  /* ===================== MUDAH ===================== */
+  {
+    tingkat: "mudah", abstraksi: "konkret",
+    soal: "Tali dipasang dari puncak tiang setinggi 8 m ke tanah. Kaki tali berjarak 6 m dari pangkal tiang. Berapa panjang tali itu?",
+    gambar: `<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg"><line x1="0" y1="170" x2="260" y2="170" stroke="#111" stroke-width="3"/><rect x="40" y="30" width="8" height="140" fill="#8d5b2b" stroke="#111" stroke-width="2"/><line x1="44" y1="30" x2="190" y2="170" stroke="#b71c1c" stroke-width="4" stroke-dasharray="8 6"/><g font-family="Arial" font-size="18" font-weight="bold" fill="#111"><text x="56" y="105">8 m</text><text x="117" y="192" text-anchor="middle">6 m</text><text x="128" y="86" fill="#b71c1c">? m</text></g></svg>`,
+    alt: "Tiang setinggi 8 meter, kaki tali 6 meter dari tiang, tali miring dari puncak tiang ke tanah.",
+    opsi: ["14 m", "10 m", "2 m", "100 m"], kunci: 1,
+    pembahasan: "Tali adalah sisi miring. c² = 8² + 6² = 64 + 36 = 100, jadi c = √100 = <b>10 m</b>."
+  },
+  {
+    tingkat: "mudah", abstraksi: "abstrak",
+    soal: "Sebuah segitiga siku-siku punya sisi miring c dan sisi tegak a dan b. Rumus Pythagoras yang benar adalah ...",
+    opsi: ["a² + b² = c²", "a + b = c", "a² − b² = c²", "a² + c² = b²"], kunci: 0,
+    pembahasan: "Jumlah kuadrat kedua sisi tegak sama dengan kuadrat sisi miring: <b>a² + b² = c²</b>."
+  },
+  {
+    tingkat: "mudah", abstraksi: "abstrak",
+    soal: "Luas persegi pada kedua sisi tegak sebuah segitiga siku-siku adalah 36 cm² dan 64 cm². Berapa luas persegi pada sisi miringnya?",
+    opsi: ["28 cm²", "100 cm²", "10 cm²", "2.304 cm²"], kunci: 1,
+    pembahasan: "Luas persegi sisi miring sama dengan jumlah dua luas lainnya: 36 + 64 = <b>100 cm²</b>."
+  },
+  {
+    tingkat: "mudah", abstraksi: "abstrak",
+    soal: "Manakah yang merupakan tripel Pythagoras?",
+    opsi: ["3, 4, 6", "5, 12, 13", "6, 7, 8", "4, 5, 7"], kunci: 1,
+    pembahasan: "5² + 12² = 25 + 144 = 169 = 13². Pilihan lain tidak memenuhi a² + b² = c²."
+  },
+  {
+    tingkat: "mudah", abstraksi: "konkret",
+    soal: "Sebatang bambu sepanjang 5 m disandarkan pada dinding rumah. Kaki bambu berjarak 3 m dari dinding. Berapa tinggi ujung bambu dari tanah?",
+    opsi: ["2 m", "8 m", "4 m", "16 m"], kunci: 2,
+    pembahasan: "Bambu adalah sisi miring. t² = 5² − 3² = 25 − 9 = 16, jadi t = <b>4 m</b>."
+  },
+  {
+    tingkat: "mudah", abstraksi: "abstrak",
+    soal: "Pernyataan yang benar tentang sisi miring segitiga siku-siku adalah ...",
+    opsi: ["Selalu paling pendek", "Selalu paling panjang", "Sama dengan jumlah dua sisi lainnya", "Sama panjang dengan salah satu sisi tegak"], kunci: 1,
+    pembahasan: "Sisi miring berhadapan dengan sudut 90° dan selalu <b>sisi terpanjang</b>, tetapi lebih pendek daripada jumlah dua sisi lainnya."
+  },
+  {
+    tingkat: "mudah", abstraksi: "konkret",
+    soal: "Layar perahu katinting berbentuk segitiga siku-siku. Sisi tegaknya 15 dm dan 20 dm. Berapa panjang sisi miringnya?",
+    opsi: ["35 dm", "5 dm", "625 dm", "25 dm"], kunci: 3,
+    pembahasan: "c² = 15² + 20² = 225 + 400 = 625, jadi c = √625 = <b>25 dm</b>."
+  },
+  {
+    tingkat: "mudah", abstraksi: "abstrak",
+    soal: "Segitiga siku-siku punya sisi miring 10 cm dan satu sisi tegak 6 cm. Berapa panjang sisi tegak yang lain?",
+    opsi: ["4 cm", "8 cm", "16 cm", "√136 cm"], kunci: 1,
+    pembahasan: "b² = 10² − 6² = 100 − 36 = 64, jadi b = √64 = <b>8 cm</b>."
+  },
+  {
+    tingkat: "mudah", abstraksi: "konkret",
+    soal: "Papan tulis berbentuk persegi panjang berukuran 120 cm × 160 cm. Berapa panjang diagonalnya?",
+    opsi: ["280 cm", "40 cm", "200 cm", "400 cm"], kunci: 2,
+    pembahasan: "Diagonal adalah sisi miring: d² = 120² + 160² = 14.400 + 25.600 = 40.000, jadi d = <b>200 cm</b>."
+  },
+
+  /* ===================== SEDANG ===================== */
+  {
+    tingkat: "sedang", abstraksi: "konkret",
+    soal: "Tali penyangga sepanjang 15 m dipasang dari puncak tiang bendera ke tanah. Kaki tali berjarak 9 m dari pangkal tiang. Berapa tinggi tiang?",
+    opsi: ["24 m", "12 m", "6 m", "144 m"], kunci: 1,
+    pembahasan: "t² = 15² − 9² = 225 − 81 = 144, jadi t = <b>12 m</b>. Karena yang dicari sisi tegak, kuadratnya dikurangkan."
+  },
+  {
+    tingkat: "sedang", abstraksi: "abstrak",
+    soal: "Segitiga dengan sisi 9 cm, 12 cm, dan 15 cm adalah segitiga ...",
+    opsi: ["Siku-siku", "Lancip", "Tumpul", "Tidak dapat ditentukan"], kunci: 0,
+    pembahasan: "9² + 12² = 81 + 144 = 225 = 15². Hubungan Pythagoras terpenuhi, jadi segitiganya <b>siku-siku</b>."
+  },
+  {
+    tingkat: "sedang", abstraksi: "konkret",
+    soal: "Lantai rumah panggung berada 1,5 m dari tanah. Sebuah tangga lurus dari tanah ke lantai, dengan kaki tangga 2 m dari tiang rumah. Berapa panjang tangga?",
+    opsi: ["3,5 m", "2,5 m", "0,5 m", "6,25 m"], kunci: 1,
+    pembahasan: "c² = 1,5² + 2² = 2,25 + 4 = 6,25, jadi c = √6,25 = <b>2,5 m</b>."
+  },
+  {
+    tingkat: "sedang", abstraksi: "abstrak",
+    soal: "Sebuah segitiga siku-siku sama kaki memiliki sisi tegak 10 cm. Berapa panjang sisi miringnya?",
+    opsi: ["20 cm", "10√2 cm", "10 cm", "5√2 cm"], kunci: 1,
+    pembahasan: "c² = 10² + 10² = 200, jadi c = √200 = √(100 × 2) = <b>10√2 cm</b>."
+  },
+  {
+    tingkat: "sedang", abstraksi: "konkret",
+    soal: "Sebuah jolloro berangkat dari dermaga, berlayar 12 km ke timur, lalu 16 km ke utara. Berapa jarak lurus jolloro dari dermaga sekarang?",
+    gambar: `<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg"><polyline points="40,170 152,170 152,20" fill="none" stroke="#0b2a5b" stroke-width="4"/><line x1="152" y1="20" x2="40" y2="170" stroke="#b71c1c" stroke-width="4" stroke-dasharray="8 6"/><circle cx="40" cy="170" r="7" fill="#111"/><g font-family="Arial" font-size="17" font-weight="bold" fill="#111"><text x="96" y="192" text-anchor="middle">12 km (timur)</text><text x="162" y="100">16 km</text><text x="162" y="120">(utara)</text><text x="92" y="88" text-anchor="end" fill="#b71c1c">? km</text><text x="4" y="150">Dermaga</text></g></svg>`,
+    alt: "Jolloro dari dermaga ke timur 12 km, lalu ke utara 16 km. Garis putus-putus menunjukkan jarak lurus ke dermaga.",
+    opsi: ["28 km", "20 km", "4 km", "400 km"], kunci: 1,
+    pembahasan: "d² = 12² + 16² = 144 + 256 = 400, jadi d = <b>20 km</b>. Jawaban 28 km muncul kalau sisi hanya dijumlahkan."
+  },
+  {
+    tingkat: "sedang", abstraksi: "abstrak",
+    soal: "Segitiga siku-siku punya sisi miring 26 cm dan satu sisi tegak 10 cm. Berapa panjang sisi tegak yang lain?",
+    opsi: ["24 cm", "16 cm", "28 cm", "576 cm"], kunci: 0,
+    pembahasan: "b² = 26² − 10² = 676 − 100 = 576, jadi b = √576 = <b>24 cm</b>."
+  },
+  {
+    tingkat: "sedang", abstraksi: "abstrak",
+    soal: "Sebuah segitiga siku-siku memiliki sisi tegak 6 cm dan 8 cm. Berapa keliling segitiga itu?",
+    opsi: ["14 cm", "24 cm", "48 cm", "10 cm"], kunci: 1,
+    pembahasan: "Sisi miring = √(36 + 64) = 10 cm. Keliling = 6 + 8 + 10 = <b>24 cm</b>."
+  },
+  {
+    tingkat: "sedang", abstraksi: "abstrak",
+    soal: "Manakah yang <b>BUKAN</b> tripel Pythagoras?",
+    opsi: ["8, 15, 17", "9, 40, 41", "10, 24, 26", "11, 60, 62"], kunci: 3,
+    pembahasan: "11² + 60² = 121 + 3.600 = 3.721 = 61², bukan 62². Jadi <b>11, 60, 62</b> bukan tripel Pythagoras (yang benar 11, 60, 61)."
+  },
+  {
+    tingkat: "sedang", abstraksi: "konkret",
+    soal: "Layang-layang terbang setinggi 24 m dari tanah. Benang yang terulur lurus panjangnya 25 m. Berapa jarak anak yang memegang benang ke titik tepat di bawah layang-layang? (Tinggi anak diabaikan.)",
+    opsi: ["1 m", "7 m", "24,5 m", "49 m"], kunci: 1,
+    pembahasan: "j² = 25² − 24² = 625 − 576 = 49, jadi j = √49 = <b>7 m</b>."
+  },
+
+  /* ===================== SULIT ===================== */
+  {
+    tingkat: "sulit", abstraksi: "konkret",
+    soal: "Sebuah kotak berbentuk balok berukuran panjang 12 cm, lebar 4 cm, dan tinggi 3 cm. Berapa panjang lidi terpanjang yang masih muat di dalam kotak itu?",
+    gambar: `<svg viewBox="0 0 260 170" xmlns="http://www.w3.org/2000/svg"><polygon points="20,80 164,80 198,56 54,56" fill="#e3f2fd" stroke="#111" stroke-width="2.5"/><polygon points="164,80 198,56 198,92 164,116" fill="#bbdefb" stroke="#111" stroke-width="2.5"/><rect x="20" y="80" width="144" height="36" fill="#fff" stroke="#111" stroke-width="2.5"/><line x1="20" y1="116" x2="198" y2="56" stroke="#b71c1c" stroke-width="4" stroke-dasharray="8 6"/><g font-family="Arial" font-size="16" font-weight="bold" fill="#111"><text x="92" y="136" text-anchor="middle">12 cm</text><text x="14" y="102" text-anchor="end">3 cm</text><text x="204" y="108">4 cm</text><text x="104" y="44" fill="#b71c1c">? cm</text></g></svg>`,
+    alt: "Balok panjang 12 cm, lebar 4 cm, tinggi 3 cm. Garis putus-putus adalah diagonal ruang dari pojok bawah depan ke pojok atas belakang.",
+    opsi: ["13 cm", "19 cm", "√19 cm", "12 cm"], kunci: 0,
+    pembahasan: "Diagonal alas = √(12² + 4²) = √160. Diagonal ruang = √(160 + 3²) = √169 = <b>13 cm</b>. Rumus cepat: √(p² + l² + t²)."
+  },
+  {
+    tingkat: "sulit", abstraksi: "abstrak",
+    soal: "Pada bidang koordinat, titik A(1, 2) dan titik B(7, 10). Berapa jarak A ke B?",
+    opsi: ["8 satuan", "10 satuan", "14 satuan", "100 satuan"], kunci: 1,
+    pembahasan: "Selisih mendatar = 7 − 1 = 6, selisih tegak = 10 − 2 = 8. Jarak = √(6² + 8²) = √100 = <b>10 satuan</b>."
+  },
+  {
+    tingkat: "sulit", abstraksi: "abstrak",
+    soal: "Sebuah segitiga sama kaki memiliki alas 16 cm dan panjang kaki 17 cm. Berapa tingginya?",
+    opsi: ["9 cm", "15 cm", "13 cm", "17 cm"], kunci: 1,
+    pembahasan: "Tinggi membagi alas menjadi dua bagian 8 cm. t² = 17² − 8² = 289 − 64 = 225, jadi t = <b>15 cm</b>."
+  },
+  {
+    tingkat: "sulit", abstraksi: "konkret",
+    soal: "Tangga sepanjang 10 m bersandar pada dinding, ujung atasnya 8 m dari tanah. Kemudian ujung atas tangga turun 2 m sepanjang dinding. Berapa m kaki tangga bergeser menjauhi dinding?",
+    opsi: ["1 m", "2 m", "3 m", "4 m"], kunci: 1,
+    pembahasan: "Mula-mula kaki tangga = √(10² − 8²) = 6 m. Setelah turun, tinggi 6 m, kaki = √(10² − 6²) = 8 m. Pergeseran = 8 − 6 = <b>2 m</b>."
+  },
+  {
+    tingkat: "sulit", abstraksi: "abstrak",
+    soal: "Dua sisi tegak sebuah segitiga siku-siku selisihnya 7 cm, dan sisi miringnya 13 cm. Berapa luas segitiga itu?",
+    opsi: ["60 cm²", "30 cm²", "65 cm²", "35 cm²"], kunci: 1,
+    pembahasan: "Misalkan sisi tegak x dan x + 7. x² + (x + 7)² = 169 → x² + 7x − 60 = 0 → (x + 12)(x − 5) = 0, jadi x = 5 dan sisi lainnya 12. Luas = ½ × 5 × 12 = <b>30 cm²</b>."
+  },
+  {
+    tingkat: "sulit", abstraksi: "konkret",
+    soal: "Dua perahu berangkat bersamaan dari dermaga. Perahu A melaju ke utara 15 km/jam, perahu B ke timur 20 km/jam. Berapa jarak kedua perahu setelah 2 jam?",
+    opsi: ["70 km", "50 km", "10 km", "2.500 km"], kunci: 1,
+    pembahasan: "Setelah 2 jam: A menempuh 30 km, B menempuh 40 km (saling tegak lurus). Jarak = √(30² + 40²) = √2.500 = <b>50 km</b>."
+  },
+  {
+    tingkat: "sulit", abstraksi: "abstrak",
+    soal: "Segitiga dengan sisi 15 cm, 20 cm, dan 24 cm adalah segitiga ...",
+    opsi: ["Siku-siku", "Lancip", "Tumpul", "Bukan segitiga"], kunci: 1,
+    pembahasan: "Sisi terpanjang 24 cm: 24² = 576. Jumlah kuadrat dua sisi lain: 15² + 20² = 625. Karena 576 &lt; 625, semua sudutnya <b>lancip</b>."
+  },
+  {
+    tingkat: "sulit", abstraksi: "konkret",
+    soal: "Sebuah taman berbentuk belah ketupat dengan diagonal 16 m dan 12 m akan dipagari di seluruh tepinya. Berapa panjang pagar yang dibutuhkan?",
+    gambar: `<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg"><polygon points="130,40 210,100 130,160 50,100" fill="#e8f5e9" stroke="#111" stroke-width="3"/><line x1="50" y1="100" x2="210" y2="100" stroke="#0b2a5b" stroke-width="3" stroke-dasharray="7 5"/><line x1="130" y1="40" x2="130" y2="160" stroke="#0b2a5b" stroke-width="3" stroke-dasharray="7 5"/><g font-family="Arial" font-size="17" font-weight="bold" fill="#111"><text x="84" y="92" text-anchor="middle">16 m</text><text x="138" y="70">12 m</text></g></svg>`,
+    alt: "Taman belah ketupat dengan diagonal mendatar 16 meter dan diagonal tegak 12 meter.",
+    opsi: ["28 m", "40 m", "100 m", "56 m"], kunci: 1,
+    pembahasan: "Diagonal saling tegak lurus dan membagi dua. Sisi = √(8² + 6²) = √100 = 10 m. Keliling = 4 × 10 = <b>40 m</b>."
+  },
+  {
+    tingkat: "sulit", abstraksi: "abstrak",
+    soal: "Sebuah trapesium siku-siku memiliki sisi sejajar 20 cm dan 12 cm, dengan tinggi 15 cm. Berapa panjang sisi miringnya?",
+    opsi: ["15 cm", "17 cm", "21 cm", "23 cm"], kunci: 1,
+    pembahasan: "Selisih sisi sejajar = 20 − 12 = 8 cm. Sisi miring = √(15² + 8²) = √289 = <b>17 cm</b>."
+  }
+];
+
+/* =====================================================================
+   KODE EVALUASI – guru tidak perlu mengubah bagian di bawah ini
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const LV = ['mudah', 'sedang', 'sulit'];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const huruf = i => String.fromCharCode(65 + i);
+const N = PENGATURAN.jumlahSoal;
+const B = PENGATURAN.bobot;
+const fmtWaktu = d => { d = Math.max(0, Math.ceil(d / 1000)); return String(Math.floor(d / 60)).padStart(2, '0') + ':' + String(d % 60).padStart(2, '0'); };
+
+const BANK_VALID = BANK.filter(q =>
+  q && typeof q.soal === 'string' && Array.isArray(q.opsi) && q.opsi.length >= 2 &&
+  Number.isInteger(q.kunci) && q.kunci >= 0 && q.kunci < q.opsi.length && LV.includes(q.tingkat));
+
+let S = null, timer = null;
+
+function tampil(id) {
+  ['layarMulai', 'layarTes', 'layarHasil'].forEach(x => $(x).hidden = x !== id);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Memilih soal berikutnya ---------- */
+function pilihSoal(target) {
+  const urut = [0, 1, 2].sort((a, b) => Math.abs(a - target) - Math.abs(b - target) || a - b);
+  for (const l of urut) {
+    const pool = BANK_VALID.filter(q => !S.pakai.has(q) && q.tingkat === LV[l]);
+    if (!pool.length) continue;
+    const beda = pool.filter(q => q.abstraksi !== S.jenisTerakhir);
+    const sumber = beda.length ? beda : pool;
+    return sumber[Math.floor(Math.random() * sumber.length)];
+  }
+  return null;
+}
+
+/* ---------- Alur tes ---------- */
+function mulai() {
+  S = {
+    target: Math.max(0, LV.indexOf(PENGATURAN.tingkatAwal)),
+    pakai: new Set(), riwayat: [], aktif: null, pilih: null,
+    jenisTerakhir: null, berjalan: true, terkirim: false,
+    mulaiWaktu: Date.now(), deadline: Date.now() + PENGATURAN.menit * 60000, info: {}
+  };
+  tampil('layarTes');
+  $('atas').classList.remove('mendesak');
+  clearInterval(timer);
+  timer = setInterval(tik, 250);
+  tik();
+  berikutnya();
+}
+
+function tik() {
+  if (!S || !S.berjalan) return;
+  const sisa = S.deadline - Date.now();
+  $('waktu').textContent = '⏱ ' + fmtWaktu(sisa);
+  $('atas').classList.toggle('mendesak', sisa <= 180000);
+  if (sisa <= 300000 && !S.info.m5) { S.info.m5 = 1; $('sr').textContent = 'Sisa waktu lima menit.'; }
+  if (sisa <= 60000 && !S.info.m1) { S.info.m1 = 1; $('sr').textContent = 'Sisa waktu satu menit.'; }
+  if (sisa <= 0) akhiri('waktu');
+}
+
+function berikutnya() {
+  if (S.riwayat.length >= N) { akhiri('selesai'); return; }
+  const q = pilihSoal(S.target);
+  if (!q) { akhiri('habis'); return; }
+  S.pakai.add(q);
+  S.jenisTerakhir = q.abstraksi;
+  const o = q.opsi.map((t, i) => ({ teks: t, asli: i }));
+  if (PENGATURAN.acakPilihan && !q.tetap) shuffle(o);
+  S.aktif = { q, opsi: o };
+  S.pilih = null; S.terkirim = false;
+  tampilSoal();
+}
+
+function tampilSoal() {
+  const { q, opsi } = S.aktif;
+  $('nomor').textContent = 'Soal ' + (S.riwayat.length + 1) + ' dari ' + N;
+  $('bar').style.width = (S.riwayat.length / N * 100) + '%';
+  $('teks').innerHTML = q.soal;
+  const g = $('gambar');
+  g.innerHTML = q.gambar || '';
+  g.hidden = !q.gambar;
+  if (q.gambar) { g.setAttribute('role', 'img'); g.setAttribute('aria-label', q.alt || 'Gambar soal'); }
+  const wadah = $('opsi'); wadah.innerHTML = '';
+  opsi.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opsi'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+    b.innerHTML = '<span class="huruf">' + huruf(k) + '</span><span class="isi">' + esc(o.teks) + '</span>';
+    b.onclick = () => pilihOpsi(k);
+    wadah.appendChild(b);
+  });
+  $('kirim').disabled = true;
+  window.scrollTo(0, 0);
+}
+
+function pilihOpsi(k) {
+  if (!S || !S.aktif || S.terkirim) return;
+  S.pilih = k;
+  [...$('opsi').children].forEach((b, i) => b.setAttribute('aria-checked', i === k ? 'true' : 'false'));
+  $('kirim').disabled = false;
+}
+
+function kirim() {
+  if (!S || !S.aktif || S.pilih === null || S.terkirim) return;
+  S.terkirim = true;
+  const { q, opsi } = S.aktif;
+  const o = opsi[S.pilih];
+  const benar = o.asli === q.kunci;
+  const bobot = B[q.tingkat];
+  S.riwayat.push({
+    q, tingkat: q.tingkat, abstraksi: q.abstraksi, dijawab: true,
+    js: o.teks, jb: q.opsi[q.kunci], benar, bobot, poin: benar ? bobot : 0
+  });
+  const l = LV.indexOf(q.tingkat);
+  S.target = benar ? Math.min(2, l + 1) : Math.max(0, l - 1);
+  S.aktif = null;
+  berikutnya();
+}
+
+/* ---------- Mengakhiri dan menghitung hasil ---------- */
+function akhiri(alasan) {
+  if (!S || !S.berjalan) return;
+  S.berjalan = false;
+  clearInterval(timer);
+  if (S.aktif) {
+    const q = S.aktif.q;
+    S.riwayat.push({
+      q, tingkat: q.tingkat, abstraksi: q.abstraksi, dijawab: false,
+      js: '—', jb: q.opsi[q.kunci], benar: false, bobot: PENGATURAN.bobotTidakTerjawab, poin: 0
+    });
+    S.aktif = null;
+  }
+  S.alasan = alasan;
+  S.lamaWaktu = Math.min(Date.now() - S.mulaiWaktu, PENGATURAN.menit * 60000);
+  tampilHasil();
+}
+
+function perkiraan() {
+  const jw = S.riwayat.filter(r => r.dijawab);
+  if (!jw.length) return null;
+  const idx = jw.map(r => LV.indexOf(r.tingkat));
+  const last = jw[jw.length - 1];
+  const lastL = LV.indexOf(last.tingkat);
+  const next = last.benar ? Math.min(2, lastL + 1) : Math.max(0, lastL - 1);
+  const seq = idx.slice(1).concat([next]);
+  return seq.reduce((a, b) => a + b, 0) / seq.length + 1; // skala 1–3
+}
+
+function tampilHasil() {
+  const R = S.riwayat;
+  const jw = R.filter(r => r.dijawab);
+  const poin = R.reduce((a, r) => a + r.poin, 0);
+  const penyebut = R.reduce((a, r) => a + r.bobot, 0) + Math.max(0, N - R.length) * PENGATURAN.bobotTidakTerjawab;
+  const nilai = penyebut ? Math.round(poin / penyebut * 100) : 0;
+  const est = perkiraan();
+
+  let kat, kelas, uraian;
+  if (est === null) { kat = 'Belum dapat ditentukan'; kelas = 'netral'; uraian = 'Tidak ada soal yang sempat dijawab.'; }
+  else if (est < PENGATURAN.batasDasar) {
+    kat = 'Dasar'; kelas = 'dasar';
+    uraian = 'Kamu masih perlu memperkuat konsep dasar: mengenali sisi miring dan memakai a² + b² = c² pada soal sederhana.';
+  } else if (est < PENGATURAN.batasMahir) {
+    kat = 'Menengah'; kelas = 'menengah';
+    uraian = 'Kamu sudah bisa memakai teorema Pythagoras pada soal cerita dan soal dengan beberapa langkah. Latih lagi soal tingkat sulit.';
+  } else {
+    kat = 'Mahir'; kelas = 'mahir';
+    uraian = 'Kamu mampu memakai Pythagoras pada soal bertingkat, seperti bangun datar, bangun ruang, dan koordinat.';
+  }
+
+  $('nilai').textContent = nilai;
+  $('lencana').textContent = 'Kemampuan: ' + kat;
+  $('lencana').className = 'lencana ' + kelas;
+  $('uraian').textContent = uraian;
+
+  const benar = jw.filter(r => r.benar).length;
+  const per = LV.map(l => cap(l) + ' ' + R.filter(r => r.dijawab && r.tingkat === l).length).join(' · ');
+  $('ringkas').innerHTML =
+    'Terjawab ' + jw.length + ' dari ' + N + ' soal · Benar ' + benar + ' · Waktu ' + fmtWaktu(S.lamaWaktu) + ' dari ' + PENGATURAN.menit + ':00<br>' +
+    'Soal yang diberikan: ' + per + '<br>' +
+    'Bobot poin: mudah ' + B.mudah + ', sedang ' + B.sedang + ', sulit ' + B.sulit + '. Nilai = poin diperoleh ÷ poin maksimal × 100.';
+
+  const cat = $('catatan');
+  let pesan = '';
+  if (S.alasan === 'waktu') pesan += 'Waktu habis. Soal yang belum dijawab dihitung salah. ';
+  if (S.alasan === 'habis') pesan += 'Bank soal habis sebelum ' + N + ' soal tercapai. Tambahkan soal pada bank soal. ';
+  if (jw.length > 0 && jw.length < 5) pesan += 'Karena soal yang terjawab masih sedikit, perkiraan kemampuan ini kurang akurat.';
+  cat.hidden = !pesan; cat.textContent = pesan;
+
+  const tb = $('tbody'); tb.innerHTML = '';
+  R.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.className = !r.dijawab ? 'kosong' : (r.benar ? 'benar' : 'salah');
+    const hasil = !r.dijawab ? '⏱ Tidak dijawab' : (r.benar ? '✔ Benar' : '✘ Salah');
+    tr.innerHTML =
+      '<td data-l="No">' + (i + 1) + '</td>' +
+      '<td data-l="Tingkat">' + cap(r.tingkat) + '</td>' +
+      '<td data-l="Jenis">' + cap(r.abstraksi) + '</td>' +
+      '<td data-l="Jawabanmu">' + esc(r.js) + '</td>' +
+      '<td data-l="Kunci">' + esc(r.jb) + '</td>' +
+      '<td data-l="Hasil"><span class="tag">' + hasil + '</span></td>' +
+      '<td data-l="Poin">' + r.poin + ' / ' + r.bobot + '</td>';
+    tb.appendChild(tr);
+  });
+
+  $('kartuBahas').hidden = !PENGATURAN.tampilkanPembahasan;
+  const bh = $('bahasan'); bh.innerHTML = '';
+  R.forEach((r, i) => {
+    const d = document.createElement('div'); d.className = 'bahas';
+    d.innerHTML =
+      '<p><b>Soal ' + (i + 1) + ' (' + cap(r.tingkat) + '):</b></p>' +
+      '<div>' + r.q.soal + '</div>' +
+      '<p><b>Jawaban benar:</b> ' + esc(r.jb) + '</p>' +
+      '<p><b>Pembahasan:</b> ' + (r.q.pembahasan || '-') + '</p>';
+    bh.appendChild(d);
+  });
+  tampil('layarHasil');
+}
+
+/* ---------- Awal ---------- */
+document.title = PENGATURAN.judul + ' – ' + PENGATURAN.subjudul;
+$('judul').textContent = PENGATURAN.judul;
+$('sub').textContent = PENGATURAN.subjudul;
+[
+  'Ada ' + N + ' soal pilihan ganda. Waktu mengerjakan ' + PENGATURAN.menit + ' menit.',
+  'Soal pertama tingkat ' + PENGATURAN.tingkatAwal + '. Jawaban benar membuat soal berikutnya lebih sulit. Jawaban salah membuat soal berikutnya lebih mudah.',
+  'Satu soal tampil di satu layar. Soal tidak berulang.',
+  'Kamu tidak bisa kembali ke soal sebelumnya, dan jawaban tidak bisa diubah.',
+  'Nilai dihitung dengan bobot: soal mudah ' + B.mudah + ' poin, sedang ' + B.sedang + ' poin, sulit ' + B.sulit + ' poin.',
+  'Tombol keyboard A sampai D (atau 1 sampai 4) dapat dipakai untuk memilih jawaban.'
+].forEach(t => { const li = document.createElement('li'); li.textContent = t; $('aturan').appendChild(li); });
+
+if (BANK_VALID.length < N) {
+  $('galat').hidden = false;
+  $('galat').textContent = 'Bank soal hanya berisi ' + BANK_VALID.length + ' soal yang valid, kurang dari ' + N + '. Guru perlu menambah atau memperbaiki soal.';
+  $('mulai').disabled = true;
+}
+
+$('mulai').onclick = mulai;
+$('ulangi').onclick = mulai;
+$('kirim').onclick = kirim;
+document.addEventListener('keydown', e => {
+  if (!S || !S.berjalan || !S.aktif || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const n = 'abcd'.indexOf(k) >= 0 ? 'abcd'.indexOf(k) : ('1234'.indexOf(k) >= 0 ? '1234'.indexOf(k) : -1);
+  if (n >= 0 && n < S.aktif.opsi.length) pilihOpsi(n);
+});
+window.addEventListener('beforeunload', e => {
+  if (S && S.berjalan) { e.preventDefault(); e.returnValue = ''; }
+});
+</script>
+</body>
+</html>
